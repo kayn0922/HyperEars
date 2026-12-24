@@ -4,6 +4,13 @@
 
 ## [Unreleased]
 
+### 设备适配
+
+- 新增 SIMGOT OnClip ONE 的 Bluetrum SPP 电量协议候选，包含左右耳、充电盒电量及每组件充电标志。
+  识别名称只选择私有协议候选；收到结构合法的电量响应前保留 Android 系统整机电量。
+  已通过官方 App 进程内被动 Hook 取得真实 `0x27` 请求与响应，确认 `[01 03 left right case]` 电量 TLV；分片头细节、充电通知和单耳特殊值仍待更多场景实机验证；
+  不开放噪声控制、EQ、按键或固件功能。将 SIMGOT Control 纳入控制 App 目录，并增加可选被动 SPP 字节跟踪：只有明确启用该 App 的 LSPosed 作用域和 HyperEars 详细日志后，才记录 OnClip ONE 的 socket 字节；不另建连接、不修改官方 App 的读写结果。
+
 ## [5.0.0] - 2026-12-24
 
 ### 新增与改进
